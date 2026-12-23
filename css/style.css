@@ -1,0 +1,238 @@
+/* =====================================================================
+   style.css - one style file for every page of Smart Pharmacy
+   ===================================================================== */
+
+/* ---- Colours we reuse (CSS variables) ---- */
+:root {
+    --green: #0f8a5f;        /* main colour (pharmacy green) */
+    --green-dark: #0b6b49;
+    --red: #d64545;
+    --orange: #e08a1e;
+    --blue: #2f6fd6;
+    --grey: #6b7280;
+    --light: #f3f6f5;        /* page background */
+    --border: #dfe5e3;
+    --text: #1f2933;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--light);
+    display: flex;           /* sidebar on the left, main area on the right */
+    min-height: 100vh;
+}
+
+a { color: var(--green); }
+
+/* ---- Left side menu ---- */
+.sidebar {
+    width: 220px;
+    background: var(--green-dark);
+    padding: 20px 12px;
+    flex-shrink: 0;
+}
+.sidebar .logo {
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+.sidebar a {
+    display: block;
+    color: #d8f3e8;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+.sidebar a:hover,
+.sidebar a.active { background: var(--green); color: #fff; }
+.menu-title {
+    color: #9fd8c0;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin: 16px 10px 4px;
+}
+
+/* ---- Main area ---- */
+.main { flex: 1; padding: 20px 28px; overflow-x: auto; }
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.topbar h1 { margin: 0; font-size: 24px; }
+
+/* White card that holds a form or a table */
+.box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+}
+.box h2 { margin-top: 0; font-size: 18px; }
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* ---- Number cards on the dashboard ---- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.card {
+    background: #fff;
+    border-left: 5px solid var(--green);
+    border-radius: 10px;
+    padding: 16px;
+    color: var(--grey);
+}
+.card span {
+    display: block;
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+/* ---- Tables ---- */
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+th { background: #eef4f1; font-size: 13px; text-transform: uppercase; color: var(--grey); }
+tr:hover td { background: #fafcfb; }
+
+/* ---- Forms ---- */
+label { display: block; margin-bottom: 12px; font-weight: 600; }
+input[type="text"], input[type="number"], input[type="date"], select {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+}
+input:focus, select:focus { outline: 2px solid var(--green); border-color: var(--green); }
+
+label.checkbox { font-weight: normal; display: flex; align-items: center; gap: 8px; }
+label.checkbox input { width: auto; margin: 0; }
+
+/* Form fields side by side, as many as fit on one line */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0 16px;
+    align-items: end;
+}
+.form-buttons { margin-bottom: 12px; }
+
+.search-form { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+.search-form input, .search-form select { width: 260px; }
+.search-form label { margin-bottom: 0; }
+
+/* ---- Buttons ---- */
+.btn {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+}
+.btn:hover { background: var(--green-dark); }
+.btn-small { padding: 5px 10px; font-size: 13px; }
+.btn-red { background: var(--red); }
+.btn-red:hover { background: #b33535; }
+.btn-grey { background: var(--grey); }
+.btn-grey:hover { background: #4b5563; }
+
+.actions { white-space: nowrap; }
+form.inline { display: inline; }
+
+/* Small coloured labels */
+.badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 13px;
+    background: #e5e7eb;
+}
+.badge-green  { background: #d5f2e5; color: var(--green-dark); }
+.badge-red    { background: #fbdcdc; color: #9b2c2c; }
+.badge-orange { background: #fdebd3; color: #9a5b0c; }
+.badge-blue   { background: #dbe7fb; color: #1d4ea3; }
+.badge-grey   { background: #e5e7eb; color: #374151; }
+
+/* Phone "chip" with an x button (suppliers page) */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #eef4f1;
+    border-radius: 20px;
+    padding: 2px 4px 2px 10px;
+    margin: 2px;
+}
+.chip button { border: none; background: none; color: var(--red); cursor: pointer; font-size: 16px; }
+
+/* ---- Success / error message at the top of a page ---- */
+.message { padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; }
+.message.success { background: #d5f2e5; color: var(--green-dark); }
+.message.error   { background: #fbdcdc; color: #9b2c2c; }
+
+.muted { color: var(--grey); }
+.hidden { display: none; }       /* JavaScript adds/removes this class */
+.warning { color: var(--red); font-size: 13px; }
+
+/* ---- Totals on the sale and invoice pages ---- */
+.totals { text-align: right; }
+.totals div { margin: 6px 0; }
+.totals .grand { font-size: 20px; color: var(--green-dark); }
+
+.invoice-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.invoice-head p { margin: 4px 0; }
+
+/* ---- Login page ---- */
+body.login-page { align-items: center; justify-content: center; background: var(--green-dark); }
+.login-box {
+    background: #fff;
+    width: 360px;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+.login-box h1 { margin: 0; color: var(--green); }
+.login-box form { text-align: left; margin-top: 20px; }
+.login-box .btn { width: 100%; }
+
+/* ---- Small screens (phones): menu goes on top ---- */
+@media (max-width: 800px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; }
+    .sidebar a { display: inline-block; }
+    .two-columns { grid-template-columns: 1fr; }
+}
+
+/* ---- When printing an invoice: hide the menu and buttons ---- */
+@media print {
+    .sidebar, .topbar, .no-print, .message { display: none; }
+    body { background: #fff; }
+    .box { border: none; }
+}
