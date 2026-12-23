@@ -8,21 +8,43 @@ It uses **HTML, CSS, JavaScript, PHP and MySQL**. No frameworks.
 ## 1. How to run it on XAMPP
 
 1. Install XAMPP and open the **XAMPP Control Panel**. Press **Start** for **Apache** and **MySQL**.
-2. Copy the whole `cse370-smart-pharmacy` folder into the `htdocs` folder:
+2. Copy the whole project folder into the `htdocs` folder (the steps below call it `cse370-smart-pharmacy`; if you downloaded it from GitHub it may be called `Smart-Pharmacy`, so use that name in the address in step 4):
    - Windows: `C:\xampp\htdocs\cse370-smart-pharmacy`
    - Mac: `/Applications/XAMPP/htdocs/cse370-smart-pharmacy`
 3. Open **http://localhost/phpmyadmin** in your browser.
-   Click **Import** at the top, choose `database/smart_pharmacy.sql`, then press **Go** (Import) at the bottom.
-   This creates the `smart_pharmacy` database with all 16 tables and sample data.
+   Click **New** on the left, type `smart_pharmacy` as the database name and press **Create**.
+   With `smart_pharmacy` selected on the left, click **Import** at the top, choose `database/smart_pharmacy.sql`, then press **Go** (Import) at the bottom.
+   This creates all 16 tables and the sample data.
 4. Open **http://localhost/cse370-smart-pharmacy/** in your browser.
 5. Pick a user and press **Log in**:
    - **Rahim Ahmed (Admin)**: can open every page, including Users.
    - **Karim Hossain (Pharmacist)**: everything except Users.
    - **Nusrat Jahan (Cashier)**: everything except Users and Expired Batches.
 
-To start again with fresh sample data, import `smart_pharmacy.sql` again (it deletes and recreates the database).
+To start again with fresh sample data, import `smart_pharmacy.sql` again (it deletes the old tables first).
 
 If your MySQL root user has a password, write it in `includes/db.php` (`$db_password`).
+
+---
+
+## 1b. How to put it online (free, on InfinityFree)
+
+GitHub Pages cannot run PHP or MySQL, so we use a free PHP host. These steps use InfinityFree; other free PHP hosts work the same way.
+
+1. Make a free account at **infinityfree.com** and confirm your email.
+2. Create a **hosting account** and pick a free subdomain (for example `smartpharmacy.free.nf`). Wait until it shows as active.
+3. Open the **Control Panel**, go to **MySQL Databases**, type a name (for example `pharmacy`) and press **Create Database**. The full name looks like `if0_12345678_pharmacy`.
+4. Write down the four MySQL values the host shows you: **hostname** (like `sql123.infinityfree.com`), **username** (like `if0_12345678`), **password** (the hosting account password, shown in the account details) and the **database name**.
+5. In the Control Panel open **phpMyAdmin**, press **Connect Now** next to your database, click **Import**, choose `database/smart_pharmacy.sql` and press **Go**. You should see 16 tables.
+6. Open the **File Manager** and go into the **htdocs** folder. If the host put a welcome page there, delete it.
+7. Upload the project: zip the project files (the PHP files and the `css`, `js`, `includes` and `database` folders, **not** an outer folder) and use **Upload and Unzip**, or upload the files and folders one by one. `index.php` must sit directly inside `htdocs`.
+8. In the File Manager open `htdocs/includes/db.php` and change the four settings at the top to the values from step 4. Save.
+   Do this only on the host. Do not put your real password on GitHub, because the repository is public.
+9. Open your subdomain in the browser (for example `https://smartpharmacy.free.nf`). You should see the login page.
+
+If you see "Could not connect to the database", one of the four values in `db.php` is wrong. A new free site can also take a little while before it opens.
+
+**Be careful:** login has no password (our User table has none), so anyone who has the link can log in as Admin and change the data. That is fine for a class demo. To reset everything, import `smart_pharmacy.sql` again.
 
 ---
 
@@ -30,8 +52,8 @@ If your MySQL root user has a password, write it in `includes/db.php` (`$db_pass
 
 | File | What it does |
 |---|---|
-| `database/smart_pharmacy.sql` | Creates the database, all 16 tables with primary and foreign keys, and sample data |
-| `includes/db.php` | Connects PHP to MySQL. Every page uses the `$conn` variable from here |
+| `database/smart_pharmacy.sql` | Creates all 16 tables with primary and foreign keys, and sample data |
+| `includes/db.php` | Connects PHP to MySQL. The 4 database settings are at the top. Every page uses the `$conn` variable from here |
 | `includes/functions.php` | Small helpers: `e()` (safe printing), `money()`, success/error messages, `go_to()`, `mark_expired_batches()` |
 | `includes/auth.php` | Sends a visitor to the login page if not logged in. `allow_roles()` blocks pages by role |
 | `includes/header.php` | Top of every page: the left menu and the top bar |

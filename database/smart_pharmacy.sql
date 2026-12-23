@@ -1,16 +1,27 @@
 -- =====================================================================
 --  Smart Pharmacy Management System  (CSE370 project)
---  This file creates the database, all 16 tables from our schema
---  diagram, and some sample data so the website has something to show.
+--  This file creates all 16 tables from our schema diagram and adds
+--  some sample data so the website has something to show.
 --
---  How to use: open phpMyAdmin -> Import -> choose this file -> Go.
---  It deletes the old smart_pharmacy database first, so you can
---  import it again any time to get a fresh copy.
+--  How to use (works on XAMPP and on online hosts like InfinityFree):
+--    1. In phpMyAdmin, create an empty database
+--       (on XAMPP name it smart_pharmacy).
+--    2. Click that database on the left, then Import -> choose this file -> Go.
+--  You can import it again any time: it deletes the old tables first,
+--  so you get a fresh copy with the sample data.
+--
+--  There is no CREATE DATABASE or USE line on purpose: online hosts
+--  give you a database with their own name and do not allow creating one.
 -- =====================================================================
 
-DROP DATABASE IF EXISTS smart_pharmacy;
-CREATE DATABASE smart_pharmacy CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE smart_pharmacy;
+-- Delete old tables first (only if they exist).
+-- FOREIGN_KEY_CHECKS = 0 lets us drop them in any order.
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS Outside_Dhaka, Inside_Dhaka, Delivery, Prescription,
+                     Removes_Expired, `Contains`, Invoice, Rider, Substitutes,
+                     Batch, Supplies, Product, Supplier_Phone, Supplier,
+                     Customer, `User`;
+SET FOREIGN_KEY_CHECKS = 1;
 
 -- ---------------------------------------------------------------------
 -- 1. User  (staff who use the system: Admin, Pharmacist, Cashier)
